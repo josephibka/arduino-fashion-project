@@ -1,0 +1,49 @@
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(to right, #ff7eb3, #ffcc00);
+    text-align: center;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    padding: 20px;
+    font-size: 24px;
+    background: #fd4d;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+}
+
+table {
+    width: 70%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: #fff;
+    color: black;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+th, td {
+    padding: 15px;
+    border: 2px solid #ff4d4d;
+}
+
+th {
+    background: #ff7eb3;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #ffcc00;
+}
+
+tr:nth-child(odd) {
+    background: #ff7eb3;
+}
+
+tr:hover {
+    background: #ff4d4d;
+    color: white;
+    cursor: pointer;
+}

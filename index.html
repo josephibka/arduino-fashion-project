@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arduino Lilypad Wearable Fashion Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f0f3d, #1a0033);
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: radial-gradient(circle, #2c004f, #000010);
+      animation: pulseGlow 3s infinite ease-in-out;
+      border-bottom: 1px solid rgba(255, 0, 255, 0.3);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 20px #8000ff, 0 0 40px #4b0082;
+      }
+      50% {
+        box-shadow: 0 0 40px #ff00ff, 0 0 60px #9400d3;
+      }
+    }
+
+    h1, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: #fff;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #8000ff;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+
+    nav {
+      text-align: center;
+      background-color: rgba(20, 20, 40, 0.8);
+      padding: 10px 0;
+      backdrop-filter: blur(4px);
+    }
+
+    nav a {
+      margin: 0 20px;
+      color: #f0f0f0;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    nav a::after {
+      content: '';
+      display: block;
+      height: 3px;
+      background: #ff00ff;
+      transition: width 0.3s ease;
+      width: 0%;
+      margin-top: 4px;
+    }
+
+    nav a:hover {
+      color: #ff00ff;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #ff66ff;
+      text-shadow: 0 0 10px #ff00ff;
+      margin-top: 60px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .video video {
+      width: 100%;
+      border: 2px solid #ff00ff;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      border-radius: 10px;
+      border: 2px solid #8000ff;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px #ff00ff;
+    }
+
+    /* Sparkles */
+    .sparkle-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkleAnim 3s infinite linear;
+    }
+
+    @keyframes sparkleAnim {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(50vh) scale(1.5); opacity: 1; }
+      100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    }
+
+    .vibrate {
+      animation: vibrate 1.5s infinite;
+    }
+
+    @keyframes vibrate {
+      0% { transform: translate(0); }
+      25% { transform: translate(1px, -1px); }
+      50% { transform: translate(-1px, 1px); }
+      75% { transform: translate(1px, 1px); }
+      100% { transform: translate(0); }
+    }
+
+    .page {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      nav a {
+        display: inline-block;
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Arduino Lilypad Wearable Fashion Project</h1>
+  <p>By Joseph Awoyemi</p>
+</header>
+
+<nav>
+  <a onclick="showPage('homepage')">Homepage</a>
+  <a onclick="showPage('arduino')">Arduino</a>
+  <a onclick="showPage('careerday')">Career Day</a>
+  <a onclick="showPage('alanturing')">Alan Turing</a>
+</nav>
+
+<div class="sparkle-container">
+  <!-- Sparkles -->
+  <div class="sparkle" style="top:10%; left:20%; animation-delay: 0s;"></div>
+  <div class="sparkle" style="top:30%; left:70%; animation-delay: 0.3s;"></div>
+  <div class="sparkle" style="top:50%; left:40%; animation-delay: 0.6s;"></div>
+  <div class="sparkle" style="top:80%; left:60%; animation-delay: 0.2s;"></div>
+  <div class="sparkle" style="top:60%; left:15%; animation-delay: 0.4s;"></div>
+  <div class="sparkle" style="top:5%; left:80%; animation-delay: 0.7s;"></div>
+  <div class="sparkle" style="top:20%; left:50%; animation-delay: 0.5s;"></div>
+  <div class="sparkle" style="top:70%; left:30%; animation-delay: 0.9s;"></div>
+</div>
+
+<div class="container">
+  <div id="homepage" class="page active">
+    <h2>Homepage</h2>
+    <p>This project explores the intersection of fashion and technology using the Arduino Lilypad. Our goal was to create a wearable garment enhanced with interactive lighting effects. The concept was inspired by the growing trend of smart fashion and tech-enabled wearables.</p>
+  </div>
+
+  <div id="arduino" class="page">
+    <h2>Arduino</h2>
+    <p>The garment design began with sketching fashion concepts that integrate circuitry in aesthetically pleasing ways. We used an Arduino Lilypad, conductive thread, RGB LEDs, and a sound sensor.</p>
+  <div class="photos">
+    <div class="photo-grid">
+      <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEV%2FR6Ln2JnTZyf3wdt9Ixrh5AWVbtPxMvoMkwvbxrqNQwnVV29tJDXrrHJq3TKiOzvWUYfuO7LBUD0ZQSRF1uCnpghfW0ZU6K8x%2BXvGvtP0HODCuo1YdLpbXPaBKCA%2B%2BxLfEkQ2Yg478lX8RZU8oUmNcpnq8jIlyzjdfW3V67Kyj9ifQCPAxast1Tcq5rBpB2%2FKgM1rvy0ZRDkxn9x1gW%2BBkBEpx9JwwzmI%2BquCAIZb%2FyGdzW5U8XBV2jzz2xgeYQXiR5AtFBomVLSl5CRreSfVirZZPYWgGg175jfY4HSuAvkYREkOyl%2BRTreCaOjR2J8VV9iHIo9w8ONoNj30fr6SDdoLjADxwHUf9CqJWR8I8Xx1TI1P2ZSEvBwyn7UtrkZvFTb0lhvwKn%2B1ea%2Fn5y4UvRHODYtwhJywXXhXuQVcTj37mR9JYmOmwcz%2BzfvkTHxgvj0qtiJ%2B%2BeWrk3F0Xuzv8bgXlnnEnCB82YQdRRaXuGUnTaaK53en4i5ELF%2FDX6UQi1Z2OtshlH%2BpNf%2B44MlixgqGIBA%2Br%2FaHjGfplRhIaUVE2LvYJ4OkQJcVqhiEJoQHFGnFbNdYEEae0x2Y1%2BG%2FLJTU2rppaW4U3PQlsfGB0f0k1sIjvR%2BQ%2B4c%3D&allow_caching=true&sz=w512" alt="Arduino Setup 1">
+      <img src="https://lh3.googleusercontent.com/drive-storage/AJQWtBNZdTIHPKwzoUDYx_MWnnHbL1GnvJ6gwT4RxkCA-JjeCuOMEN4RSNn9zlNgBGUEmsLPIAmOkP1qTMAeWoIDWhKF4HtSDxA2NRkZkAnoJJL5EKY=w105-h70-c" alt="Arduino Setup 2">
+      <img src="https://lh3.googleusercontent.com/drive-storage/AJQWtBM7-v0fY6EidpxZXKKabMML3sJtjpE1ch-rV_88kE52QLbZQ55XYXL-bfwt5kwR1gUdTdGKQ1lUO9vAP2fkPuxbcLtIdRIJ4aJYB8ZlssdFVq4=w105-h70-c" alt="Arduino Setup 3">
+      <img src="https://lh3.googleusercontent.com/drive-storage/AJQWtBM7-v0fY6EidpxZXKKabMML3sJtjpE1ch-rV_88kE52QLbZQ55XYXL-bfwt5kwR1gUdTdGKQ1lUO9vAP2fkPuxbcLtIdRIJ4aJYB8ZlssdFVq4=w105-h70-c" alt="Arduino Setup 4">
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <div id="careerday" class="page">
+    <h2>Career Day</h2>
+    <div class="video">
+      <p>Watch the wearable fashion in action, demonstrated on the runway and highlighting its features:</p>
+      <video controls>
+        <source src="https://chat.google.com/room/AAAA4PIXBoQ/oUs1pCc4FT4/oUs1pCc4FT4?cls=10" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <div id="alanturing" class="page">
+    <h2>Alan Turing</h2>
+    <div class="photos">
+      <div class="photo-grid">
+            <main class = "content">
+    <section id ="intro">
+    <h2> Introduction</h2>
+    <p> Alan Turing was a pioneering figure in computer science, known for his work in mathematics, logic, and cryptography during World War II.</p>
+    </section>
+    
+    <section id="contributions">
+            <h2>Key Contributions</h2>
+            <ul class="list">
+                <li>Mathematics: Turing excelled in math from a young age, laying the groundwork for his later work in computer science.</li>
+                <li>Logic: He was intrigued by logical puzzles and their real-world applications, especially in cryptography.</li>
+                <li>Computational Theories: Turing imagined machines capable of performing calculations, influencing the development of the first computers.</li>
+            </ul>
+        </section>
+    
+    <section id="turing-test">
+            <h2>Turing Test</h2>
+            <p>The Turing Test is a measure of a machine's ability to exhibit intelligent behavior equivalent to, or indistinguishable from, that of a human.</p>
+        </section>
+    
+     <section id="legacy">
+            <h2>Legacy</h2>
+            <p>Turing's work laid the foundation for modern computing and artificial intelligence. His contributions are celebrated worldwide, and he remains an enduring symbol of the fight for LGBTQ+ rights.</p>
+        </section>
+    
+     <section id="enigma">
+            <h2>the tides have changed </h2>
+            <p>The Enigma machine was a cipher device used by the Germans during World War II to encrypt military communications. It consisted of a typewriter-like keyboard, a series of rotating wheels (or rotors), and electrical circuits that scrambled letters to produce a coded message. The complexity of the machine, combined with the ability to change the settings daily, made it extremely difficult to break the codes.
+
+The most famous version of the Enigma was used by the German Army and Navy, and it became a focal point of cryptographic efforts by the Allies. The successful decryption of Enigma-encrypted messages by a team at Bletchley Park, led by figures like Alan Turing, played a crucial role in the Allies' victory in the war by providing vital intelligence on German operations.
+
+
+
+</p>
+      
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    const activePage = document.getElementById(pageId);
+    activePage.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
